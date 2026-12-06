@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyTrack — Personal Study Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
+        <h1>StudyTrack</h1>
+        <p class="subtitle">Make your effort visible. Build consistency one day at a time.</p>
+      </div>
+      <div class="today-pill" id="todayLabel">Today</div>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <section class="panel timer-panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">FOCUS SESSION</p>
+          <h2>What are you working on?</h2>
+        </div>
+        <span class="live-dot" id="timerStatus">Ready</span>
+      </div>
+      <div class="timer-controls">
+        <label class="sr-only" for="subject">Choose a subject</label>
+        <select id="subject">
+          <option value="">Select a subject</option>
+          <option>Mathematics</option><option>Science</option><option>English</option>
+          <option>Hindi</option><option>Marathi</option><option>JavaScript</option>
+          <option>Project</option><option>Revision</option><option>Other</option>
+        </select>
+        <div class="timer-display" id="timer" aria-live="off">00:00:00</div>
+        <div class="button-row">
+          <button class="button primary" id="startBtn">Start studying</button>
+          <button class="button secondary" id="stopBtn" disabled>Stop & save</button>
+        </div>
+        <p class="helper-text" id="timerMessage">Choose a subject, then start your session.</p>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="Today's statistics">
+      <article class="stat-card">
+        <p class="stat-label">STUDY TIME TODAY</p><p class="stat-value" id="studyTime">0m</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">JAVASCRIPT TODAY</p><p class="stat-value" id="codingTime">0m</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">SESSIONS TODAY</p><p class="stat-value" id="sessionCount">0</p>
+      </article>
+      <article class="stat-card">
+        <p class="stat-label">CURRENT STREAK</p><p class="stat-value" id="currentStreak">0 days</p>
+      </article>
+    </section>
+
+    <section class="two-column">
+      <section class="panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR WEEK</p><h2>Weekly study time</h2></div>
+          <strong class="summary-number" id="weekTotal">0m</strong>
+        </div>
+        <div class="chart" id="weeklyChart" role="img" aria-label="Weekly study time chart"></div>
+        <p class="helper-text">Each bar shows the total recorded study time for that day.</p>
+      </section>
+      <section class="panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">SUBJECT BALANCE</p><h2>Today's subjects</h2></div>
+        </div>
+        <div id="subjectBreakdown" class="breakdown-list">
+          <p class="empty-state">Your subject breakdown will appear here.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">CONSISTENCY</p><h2>Study activity</h2></div>
+        <span class="muted" id="heatmapRange">Last 16 weeks</span>
+      </div>
+      <div class="heatmap" id="heatmap" aria-label="Study activity calendar"></div>
+      <div class="legend"><span>Less</span><i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i><span>More</span></div>
+    </section>
+
+    <section class="two-column">
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">SMALL STEPS ADD UP</p><h2>Daily study goal</h2></div></div>
+        <label for="dailyGoal">Target in minutes</label>
+        <div class="inline-form">
+          <input id="dailyGoal" type="number" min="1" max="1440" value="120">
+          <button class="button primary" id="saveGoalBtn">Save goal</button>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="dailyProgress"></div></div>
+        <p class="helper-text" id="goalMessage">0 of 120 minutes completed today.</p>
+      </section>
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">MONTHLY OVERVIEW</p><h2>This month</h2></div></div>
+        <p class="month-total" id="monthTotal">0m</p>
+        <p class="helper-text">Total study time recorded in the current calendar month.</p>
+        <p class="insight" id="bestDay">Your most productive day will appear here.</p>
+      </section>
+    </section>
+
+    <section class="two-column">
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">REST MATTERS</p><h2>Sleep log</h2></div></div>
+        <form id="sleepForm" class="stack-form">
+          <label for="sleepDate">Date</label><input id="sleepDate" type="date" required>
+          <div class="form-grid">
+            <div><label for="sleepStart">Went to bed</label><input id="sleepStart" type="time" required></div>
+            <div><label for="sleepEnd">Woke up</label><input id="sleepEnd" type="time" required></div>
+          </div>
+          <button class="button primary" type="submit">Save sleep record</button>
+        </form>
+        <div id="sleepSummary" class="record-list"></div>
+      </section>
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">PLAN YOUR DAY</p><h2>Schedule</h2></div></div>
+        <form id="scheduleForm" class="stack-form">
+          <label for="taskTitle">Activity</label><input id="taskTitle" type="text" maxlength="70" placeholder="e.g. Mathematics revision" required>
+          <div class="form-grid">
+            <div><label for="taskStart">Start</label><input id="taskStart" type="time" required></div>
+            <div><label for="taskEnd">End</label><input id="taskEnd" type="time" required></div>
+          </div>
+          <button class="button primary" type="submit">Add to schedule</button>
+        </form>
+        <div id="scheduleList" class="record-list"></div>
+      </section>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">YOUR RECORDS</p><h2>Today's sessions</h2></div><button class="button small secondary" id="exportBtn">Export sessions CSV</button></div>
+      <div id="sessionList" class="session-list"><p class="empty-state">No sessions recorded yet.</p></div>
+    </section>
+
+    <footer class="footer">
+      <p>StudyTrack is a personal learning tool. Your records are stored in this browser on this device.</p>
+      <button class="text-button" id="backupBtn">Download full backup</button>
+      <label class="import-label" for="importFile">Restore backup</label>
+      <input id="importFile" type="file" accept="application/json" hidden>
+    </footer>
+    <p class="notice" id="appNotice" role="status" aria-live="polite"></p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
